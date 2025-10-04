@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-parchment text-gray-900;
+  font-family: "Playfair Display", serif;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+.grain {
+  background: url("/grain.png") repeat;
+  opacity: 0.3;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Frosted Glassmorphism */
+.frosted {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Sepia filter */
+.sepia-img {
+  filter: sepia(60%) contrast(1.1);
+}
+
+/* Flicker hover */
+.flicker:hover {
+  animation: flicker 2s infinite;
+}
+
+/* Typewriter */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid black;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
+}
+/* Spin slow animation */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.vintage-border {
+  border: 1px solid #8B4513; /* saddle brown */
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 22%, 24%, 55% {
+    opacity: 0.4;
+  }
+}
+.animate-flicker {
+  animation: flicker 2s infinite;
+}
