@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { GiGearHammer } from "react-icons/gi";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { FaMotorcycle } from "react-icons/fa";
@@ -9,7 +9,8 @@ import { Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
-
+import "./App.css";
+import "./vintage.css"
 
 const riders = [
   { id: 1, img: "/rider1.jpg", caption: "Highway Legend" },
@@ -281,16 +282,16 @@ function RetroCard({ item }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="frosted p-4 rounded-2xl border border-brass/20 shadow-md tilt cursor-pointer transition-colors duration-300"
+      className="frosted p-4 rounded-2xl vintage-border shadow-md tilt cursor-pointer transition-colors duration-300"
     >
       <div className="p-1 rounded-lg bg-gradient-to-r from-[#6b3d1d] via-[#caa76a] to-[#3b2617]">
         <div className="overflow-hidden rounded-lg bg-black/8">
-          <motion.img
-            whileHover={{ scale: 1.05 }}
-            src={item.img}
-            alt={item.name}
-            className="w-full object-cover h-48 sepia-img flicker rounded-lg"
-          />
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              src={item.img}
+              alt={item.name}
+              className="w-full object-cover h-48 sepia-img flicker rounded-lg vintage-corner-effect vintage-border"
+            />
         </div>
       </div>
       <h4 className="mt-3 font-vintage text-xl">{item.name}</h4>
@@ -339,7 +340,7 @@ function WildWestCarousel({ modelsList = allModels, onActiveChange, singleView =
                     <motion.img
                       src={m.img}
                       alt={m.name}
-                      className={singleView ? `w-full h-48 md:h-[520px] lg:h-[600px] object-contain rounded-lg sepia-img transition-all duration-600 ${isActive ? 'scale-102 shadow-2xl' : ''}` : `w-full h-72 sm:h-80 lg:h-96 object-cover rounded-lg sepia-img transition-all duration-500 ${isActive ? 'scale-105 shadow-2xl' : ''}`}
+                      className={singleView ? `w-full h-48 md:h-[520px] lg:h-[600px] object-contain rounded-lg sepia-img vintage-corner-effect transition-all duration-600 ${isActive ? 'scale-102 shadow-2xl' : ''}` : `w-full h-72 sm:h-80 lg:h-96 object-cover rounded-lg sepia-img vintage-corner-effect transition-all duration-500 ${isActive ? 'scale-105 shadow-2xl' : ''}`}
                       animate={{
                         scale: isActive ? (singleView ? 1.02 : 1.05) : 1,
                         boxShadow: isActive
@@ -374,7 +375,7 @@ function WildWestCarousel({ modelsList = allModels, onActiveChange, singleView =
           >
             <div className={`p-1 rounded-md bg-gradient-to-r from-[#6b3d1d] via-[#caa76a] to-[#3b2617] w-[108px] ${i === activeIndex ? 'ring-2 ring-yellow-400/60' : ''}`}>
               <div className="overflow-hidden rounded-md bg-black/8 w-[108px] h-20">
-                <img src={m.img} alt={m.name} className="w-full h-20 object-cover sepia-img" />
+                <img src={m.img} alt={m.name} className="w-full h-20 object-cover sepia-img vintage-corner-effect" />
               </div>
             </div>
           </button>
@@ -471,7 +472,7 @@ function FeaturedSpotlight({ model }) {
 
 function DynamicVintageHero({ onDiscoverModels, onExploreGallery }) {
   const [displayText, setDisplayText] = useState('');
-  const fullText = "The Vintage Webverse — Royal Enfield";
+  const fullText = "Ride the Legend — Royal Enfield";
 
   useEffect(() => {
     let i = 0;
@@ -489,7 +490,7 @@ function DynamicVintageHero({ onDiscoverModels, onExploreGallery }) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0 bg-cover bg-center sepia-img" style={{ backgroundImage: 'url(/backroyal.jpg)' }} />
+      <div className="absolute inset-0 bg-cover bg-center sepia-img hero-bg" />
       <div className="absolute inset-0 bg-black/50" />
 
       {/* Floating Particles */}
@@ -811,7 +812,7 @@ function HistoryTimeline() {
                 </div>
 
                 {/* Card Content */}
-                <div className="bg-gradient-to-br from-white/10 to-brass/10 backdrop-blur-lg p-8 rounded-3xl border border-brass/30 shadow-2xl relative overflow-hidden vintage-card">
+                <div className="bg-gradient-to-br from-white/10 to-brass/10 backdrop-blur-lg p-8 rounded-3xl vintage-border shadow-2xl relative overflow-hidden vintage-card">
                   {/* Decorative Corner */}
                   <div className={`absolute top-0 ${i % 2 === 0 ? 'left-0' : 'right-0'} w-20 h-20 bg-gradient-to-br ${milestone.color} opacity-20 transform rotate-45 -translate-y-10 ${i % 2 === 0 ? '-translate-x-10' : 'translate-x-10'}`} />
 
@@ -1294,7 +1295,7 @@ function VintageRiderChronicles() {
               whileHover={{ y: -5 }}
             >
               {/* Newspaper Card */}
-              <div className="bg-gradient-to-br from-yellow-50/90 via-amber-50/90 to-yellow-100/90 backdrop-blur-lg border-2 border-amber-800/20 shadow-xl transform rotate-1 group-hover:rotate-0 transition-transform duration-300 overflow-hidden">
+              <div className="bg-gradient-to-br from-yellow-50/90 via-amber-50/90 to-yellow-100/90 backdrop-blur-lg vintage-border shadow-xl transform rotate-1 group-hover:rotate-0 transition-transform duration-300 overflow-hidden">
                 {/* Header Strip */}
                 <div className="bg-gradient-to-r from-amber-800 to-yellow-800 p-3">
                   <div className="flex justify-between items-center">
@@ -1393,27 +1394,104 @@ function VintageRiderChronicles() {
 
 
 function VintageWorkshop() {
+  // Workshop-specific bike models with different images
+  const workshopBikes = [
+    { id: "classic-350-ws", name: "Classic 350", img: "/classic350.png", desc: "Timeless design, modern heart." },
+    { id: "bullet-350-ws", name: "Bullet 350", img: "/bullet350.png", desc: "Raw, roaring lineage." },
+    { id: "classic-650", name: "Classic 650", img: "/calssic650.png", desc: "Bigger classic with character." },
+    { id: "meteor-350-ws", name: "Meteor 350", img: "/meterors.png", desc: "Comfortable cruising, refined." },
+    { id: "super-meteor-650", name: "Super Meteor 650", img: "/supermeterors.png", desc: "Bigger touring cruiser." },
+    { id: "interceptor-650-ws", name: "Interceptor 650", img: "/interceptors.png", desc: "Twin heart, road devourer." },
+    { id: "continental-gt-ws", name: "Continental GT 650", img: "/continental.png", desc: "Cafe-racer spirit, sharp handling." },
+    { id: "himalayan-450-ws", name: "Himalayan 450", img: "/himalayans.png", desc: "Explorer-ready, off-road soul." },
+    { id: "scram-440-ws", name: "Scram 440", img: "/scrams.png", desc: "Urban + trail, nimble & rugged." },
+    { id: "bear-650", name: "Bear 650", img: "/bears.png", desc: "Upcoming — heavyweight adventurer." },
+    { id: "hunter-350-ws", name: "Hunter 350", img: "/hunters.png", desc: "Lightweight roadster, eager to ride." },
+    { id: "shotgun-650", name: "Shotgun 650", img: "/shotguns.png", desc: "Aggressive roadster stance." },
+      { id: "guerrilla-450", name: "Guerrilla 450", img: "/guerillas.png", desc: "Compact, punchy, spirited." },
+  ];
+
   const [selectedColor, setSelectedColor] = useState('classic');
-  const [selectedPart, setSelectedPart] = useState('engine');
+  const [selectedBike, setSelectedBike] = useState(workshopBikes[0]);
+  const [isPainting, setIsPainting] = useState(false);
+  const [isEraser, setIsEraser] = useState(false);
 
   const colors = [
     { id: 'classic', name: 'Classic Black', color: "#1a1a1a" },
     { id: 'brass', name: 'Vintage Brass', color: "#B87333" },
     { id: 'red', name: 'Cherry Red', color: "#DC143C" },
-    { id: 'green', name: 'Forest Green', color: "#228B22" }
+    { id: 'green', name: 'Forest Green', color: "#228B22" },
+    { id: 'blue', name: 'Royal Blue', color: "#4169E1" },
+    { id: 'silver', name: 'Chrome Silver', color: "#C0C0C0" },
+    { id: 'orange', name: 'Burnt Orange', color: "#FF4500" },
+    { id: 'purple', name: 'Deep Purple', color: "#663399" }
   ];
 
-  const parts = [
-    { id: 'engine', name: 'Engine', icon: '⚙️' },
-    { id: 'wheels', name: 'Wheels', icon: '🛞' },
-    { id: 'seat', name: 'Seat', icon: '🪑' },
-    { id: 'handlebars', name: 'Handlebars', icon: '🚲' }
-  ];
+  const dragX = useMotionValue(typeof window !== 'undefined' && window.innerWidth < 768 ? 50 : 154);
+  const dragY = useMotionValue(typeof window !== 'undefined' && window.innerWidth < 768 ? 100 : 112);
+  const workshopRef = useRef(null);
+  const bikePreviewRef = useRef(null);
+  const canvasRef = useRef(null);
+
+  // Initialize canvas when component mounts or bike changes
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      // Set canvas size to match container
+      const container = canvas.parentElement;
+      canvas.width = container.offsetWidth;
+      canvas.height = container.offsetHeight;
+      // Clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }, [selectedBike]);
+
+  const clearCanvas = () => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  };
+
+  const getDragConstraints = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      // On mobile, constrain to bike preview area only
+      if (bikePreviewRef?.current) {
+        const rect = bikePreviewRef.current.getBoundingClientRect();
+        const workshopRect = workshopRef.current?.getBoundingClientRect();
+        if (workshopRect) {
+          return {
+            left: rect.left - workshopRect.left,
+            right: rect.right - workshopRect.left - 80, // 80px for circle size
+            top: rect.top - workshopRect.top,
+            bottom: rect.bottom - workshopRect.top - 80
+          };
+        }
+      }
+      // Fallback for mobile - position within typical bike preview area
+      return { left: 20, right: 350, top: 80, bottom: 400 };
+    } else {
+      // Desktop: allow dragging anywhere in workshop section
+      if (workshopRef?.current) {
+        const rect = workshopRef.current.getBoundingClientRect();
+        return {
+          left: 0,
+          right: rect.width - 64,
+          top: 0,
+          bottom: rect.height - 64
+        };
+      }
+      return { left: 0, right: 256, top: 0, bottom: 176 };
+    }
+  };
 
   return (
-    <section className="py-16 relative overflow-hidden">
-      {/* Workshop Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#2a1810] via-[#3d2518] to-[#1a0f0a]" />
+    <section ref={workshopRef} className="py-16 relative overflow-hidden border-8 border-amber-800 rounded-3xl mx-4 md:mx-8 lg:mx-16 shadow-2xl bg-black/20">
+      {/* CRT Screen Effect */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#2a1810] via-[#3d2518] to-[#1a0f0a] rounded-3xl" />
+      <div className="absolute inset-2 bg-black/50 rounded-2xl" />
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-32 h-32 border-4 border-brass/30 rounded-full animate-spin-slow" />
         <div className="absolute top-20 right-20 w-24 h-24 border-4 border-brass/20 rounded-full animate-spin-reverse" />
@@ -1449,6 +1527,8 @@ function VintageWorkshop() {
         </motion.div>
       ))}
 
+
+
       <div className="relative z-10 max-w-6xl mx-auto px-4">
         <motion.h2
           className="text-4xl font-vintage text-center mb-12 text-white"
@@ -1456,91 +1536,56 @@ function VintageWorkshop() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Vintage Workshop
+          Vintage Workshop – Craft Your Legacy
         </motion.h2>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Bike Preview */}
+          {/* Bike Selection Grid */}
           <motion.div
-            className="relative"
+            className="relative space-y-6"
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="frosted p-8 rounded-3xl border border-brass/20 shadow-2xl">
-              <div className="relative">
-                <img
-                  src="/classic 350.png"
-                  alt="Custom Bike"
-                  className="w-full h-80 object-contain rounded-lg"
-                />
-
-                {/* Color Overlays for Parts */}
-                <motion.div
-                  className={`absolute ${selectedPart === 'engine' ? 'top-[35%] left-[48%] transform -translate-x-1/2 -translate-y-1/2' :
-                               selectedPart === 'wheels' ? 'bottom-[10%] left-[25%]' :
-                               selectedPart === 'seat' ? 'top-[25%] left-[35%]' :
-                               'top-[25%] right-[25%]'} w-20 h-20 rounded-full`}
-                  style={{
-                    backgroundColor: selectedColor === 'classic' ? 'rgba(26, 26, 26, 0.7)' :
-                                   selectedColor === 'brass' ? 'rgba(184, 115, 51, 0.7)' :
-                                   selectedColor === 'red' ? 'rgba(220, 20, 60, 0.7)' :
-                                   'rgba(34, 139, 34, 0.7)',
-                    mixBlendMode: 'multiply'
-                  }}
-                  animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.7, 0.9, 0.7]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity
-                  }}
-                />
-
-                {/* Highlighted Part Border */}
-                <motion.div
-                  className={`absolute ${selectedPart === 'engine' ? 'top-1/3 left-1/2 transform -translate-x-1/2' :
-                               selectedPart === 'wheels' ? 'bottom-8 left-1/4' :
-                               selectedPart === 'seat' ? 'top-1/4 left-1/3' :
-                               'top-1/4 right-1/4'} w-16 h-16 border-4 border-yellow-400 rounded-full pointer-events-none`}
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.8, 1, 0.8]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity
-                  }}
-                />
-              </div>
-
-              <div className="mt-6 text-center">
-                <h3 className="text-xl font-vintage text-brass mb-2">Your Custom Build</h3>
-                <p className="text-sm font-mono text-brass/80">
-                  Color: {colors.find(c => c.id === selectedColor)?.name} |
-                  Focus: {parts.find(p => p.id === selectedPart)?.name}
-                </p>
+            <div className="frosted p-6 rounded-3xl border border-brass/20 shadow-2xl">
+              <h3 className="text-xl font-vintage text-brass mb-4 text-center">Choose Your Bike</h3>
+              <div className="grid grid-cols-2 gap-4 max-h-96 overflow-y-auto">
+                {workshopBikes.map((bike) => (
+                  <motion.button
+                    key={bike.id}
+                    onClick={() => setSelectedBike(bike)}
+                    className={`p-3 rounded-xl border-2 transition-all duration-300 ${
+                      selectedBike.id === bike.id
+                        ? 'border-yellow-400 bg-yellow-400/10 shadow-[0_0_20px_rgba(255,215,0,0.3)]'
+                        : 'border-brass/30 hover:border-brass/60'
+                    }`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <div className="p-1 rounded-lg bg-gradient-to-r from-[#6b3d1d] via-[#caa76a] to-[#3b2617] mb-2">
+                      <div className="overflow-hidden rounded-md bg-black/8">
+                        <img
+                          src={bike.img}
+                          alt={bike.name}
+                          className="w-full h-16 object-cover sepia-img vintage-corner-effect rounded-md"
+                        />
+                      </div>
+                    </div>
+                    <span className="text-xs font-mono text-brass block text-center leading-tight">{bike.name}</span>
+                  </motion.button>
+                ))}
               </div>
             </div>
-          </motion.div>
 
-          {/* Customization Panel */}
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
             {/* Color Selection */}
-            <div>
-              <h3 className="text-2xl font-vintage text-white mb-4">Choose Your Color</h3>
-              <div className="grid grid-cols-2 gap-3">
+            <div className="frosted p-6 rounded-3xl border border-brass/20 shadow-2xl">
+              <h3 className="text-xl font-vintage text-brass mb-4 text-center">Choose Your Color</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
                 {colors.map((color) => (
                   <motion.button
                     key={color.id}
                     onClick={() => setSelectedColor(color.id)}
-                    className={`p-4 rounded-xl border-2 font-mono text-white transition-all duration-300 ${
+                    className={`p-3 md:p-4 rounded-xl border-2 font-mono text-white text-xs md:text-sm transition-all duration-300 ${
                       selectedColor === color.id
                         ? 'border-yellow-400 bg-yellow-400/10 shadow-[0_0_20px_rgba(255,215,0,0.3)]'
                         : 'border-brass/30 hover:border-brass/60'
@@ -1549,49 +1594,142 @@ function VintageWorkshop() {
                     whileTap={{ scale: 0.95 }}
                   >
                     <div
-                      className="w-8 h-8 rounded-full mx-auto mb-2 border-2 border-white/20"
+                      className="w-6 h-6 md:w-8 md:h-8 rounded-full mx-auto mb-1 md:mb-2 border-2 border-white/20"
                       style={{ backgroundColor: color.color }}
                     />
-                    {color.name}
+                    <span className="block text-center leading-tight">{color.name}</span>
                   </motion.button>
                 ))}
               </div>
             </div>
+          </motion.div>
 
-            {/* Part Selection */}
-            <div>
-              <h3 className="text-2xl font-vintage text-white mb-4">Focus Part</h3>
-              <div className="grid grid-cols-2 gap-3">
-                {parts.map((part) => (
+          {/* Bike Preview */}
+          <motion.div
+            ref={bikePreviewRef}
+            className="relative"
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <div className="frosted p-8 rounded-3xl border border-brass/20 shadow-2xl">
+              <div className="relative">
+<div className="vintage-vignette">
+  <img
+    src={selectedBike.img}
+    alt="Custom Bike"
+    className="w-full h-80 object-contain vintage-img"
+  />
+</div>
+                {/* Painting Canvas Overlay */}
+                <canvas
+                  ref={canvasRef}
+                  className="absolute inset-0 w-full h-full cursor-crosshair rounded-lg"
+                  style={{ mixBlendMode: 'multiply', opacity: 0.8 }}
+                  onMouseDown={(e) => {
+                    setIsPainting(true);
+                    const canvas = canvasRef.current;
+                    const ctx = canvas.getContext('2d');
+                    const rect = canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    ctx.beginPath();
+                    ctx.arc(x, y, isEraser ? 15 : 10, 0, Math.PI * 2);
+                    if (isEraser) {
+                      ctx.globalCompositeOperation = 'destination-out';
+                      ctx.fill();
+                      ctx.globalCompositeOperation = 'source-over';
+                    } else {
+                      ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                      ctx.fill();
+                    }
+                  }}
+                  onMouseMove={(e) => {
+                    if (!isPainting) return;
+                    const canvas = canvasRef.current;
+                    const ctx = canvas.getContext('2d');
+                    const rect = canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    ctx.beginPath();
+                    ctx.arc(x, y, isEraser ? 12 : 8, 0, Math.PI * 2);
+                    if (isEraser) {
+                      ctx.globalCompositeOperation = 'destination-out';
+                      ctx.fill();
+                      ctx.globalCompositeOperation = 'source-over';
+                    } else {
+                      ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                      ctx.fill();
+                    }
+                  }}
+                  onMouseUp={() => setIsPainting(false)}
+                  onMouseLeave={() => setIsPainting(false)}
+                  onTouchStart={(e) => {
+                    e.preventDefault();
+                    setIsPainting(true);
+                    const canvas = canvasRef.current;
+                    const ctx = canvas.getContext('2d');
+                    const rect = canvas.getBoundingClientRect();
+                    const touch = e.touches[0];
+                    const x = touch.clientX - rect.left;
+                    const y = touch.clientY - rect.top;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                    ctx.fill();
+                  }}
+                  onTouchMove={(e) => {
+                    e.preventDefault();
+                    if (!isPainting) return;
+                    const canvas = canvasRef.current;
+                    const ctx = canvas.getContext('2d');
+                    const rect = canvas.getBoundingClientRect();
+                    const touch = e.touches[0];
+                    const x = touch.clientX - rect.left;
+                    const y = touch.clientY - rect.top;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                    ctx.fill();
+                  }}
+                  onTouchEnd={(e) => {
+                    e.preventDefault();
+                    setIsPainting(false);
+                  }}
+                />
+              </div>
+
+              <div className="mt-6 text-center">
+                <h3 className="text-xl font-vintage text-brass mb-2">{selectedBike.name}</h3>
+                <p className="text-sm font-mono text-brass/80 mb-2">{selectedBike.desc}</p>
+                <p className="text-sm font-mono text-brass/80 mb-4">
+                  Color: {colors.find(c => c.id === selectedColor)?.name} |
+                  Click and drag on the bike to paint
+                </p>
+                <div className="flex justify-center gap-4 mb-4">
                   <motion.button
-                    key={part.id}
-                    onClick={() => setSelectedPart(part.id)}
-                    className={`p-4 rounded-xl border-2 font-mono text-white transition-all duration-300 ${
-                      selectedPart === part.id
-                        ? 'border-yellow-400 bg-yellow-400/10 shadow-[0_0_20px_rgba(255,215,0,0.3)]'
-                        : 'border-brass/30 hover:border-brass/60'
+                    onClick={() => setIsEraser(!isEraser)}
+                    className={`px-4 py-2 rounded-full font-mono text-sm transition-all duration-300 ${
+                      isEraser
+                        ? 'bg-red-600 text-white border-2 border-red-400'
+                        : 'bg-brass/20 text-brass border-2 border-brass/30 hover:bg-brass/30'
                     }`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <div className="text-3xl mb-2">{part.icon}</div>
-                    {part.name}
+                    {isEraser ? 'Eraser ON' : 'Eraser OFF'}
                   </motion.button>
-                ))}
+                  <motion.button
+                    onClick={clearCanvas}
+                    className="px-4 py-2 rounded-full bg-red-600/20 text-red-400 border-2 border-red-400/30 hover:bg-red-600/30 font-mono text-sm transition-all duration-300"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Clear Painting
+                  </motion.button>
+                </div>
               </div>
             </div>
-
-            {/* Workshop Quote */}
-            <motion.div
-              className="frosted p-6 rounded-xl border border-brass/20"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              <p className="text-brass/90 font-mono italic text-center">
-                "Every Royal Enfield tells a story. Let's craft yours with timeless precision and vintage soul."
-              </p>
-            </motion.div>
           </motion.div>
         </div>
       </div>
