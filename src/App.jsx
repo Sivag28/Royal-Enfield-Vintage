@@ -1674,9 +1674,15 @@ function VintageWorkshop() {
                     const x = touch.clientX - rect.left;
                     const y = touch.clientY - rect.top;
                     ctx.beginPath();
-                    ctx.arc(x, y, 2, 0, Math.PI * 2);
-                    ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
-                    ctx.fill();
+                    ctx.arc(x, y, isEraser ? 15 : 10, 0, Math.PI * 2);
+                    if (isEraser) {
+                      ctx.globalCompositeOperation = 'destination-out';
+                      ctx.fill();
+                      ctx.globalCompositeOperation = 'source-over';
+                    } else {
+                      ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                      ctx.fill();
+                    }
                   }}
                   onTouchMove={(e) => {
                     e.preventDefault();
@@ -1688,9 +1694,15 @@ function VintageWorkshop() {
                     const x = touch.clientX - rect.left;
                     const y = touch.clientY - rect.top;
                     ctx.beginPath();
-                    ctx.arc(x, y, 10, 0, Math.PI * 2);
-                    ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
-                    ctx.fill();
+                    ctx.arc(x, y, isEraser ? 12 : 8, 0, Math.PI * 2);
+                    if (isEraser) {
+                      ctx.globalCompositeOperation = 'destination-out';
+                      ctx.fill();
+                      ctx.globalCompositeOperation = 'source-over';
+                    } else {
+                      ctx.fillStyle = colors.find(c => c.id === selectedColor)?.color || '#1a1a1a';
+                      ctx.fill();
+                    }
                   }}
                   onTouchEnd={(e) => {
                     e.preventDefault();
