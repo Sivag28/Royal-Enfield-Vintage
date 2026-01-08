@@ -329,7 +329,7 @@ function WildWestCarousel({ modelsList = allModels, onActiveChange, singleView =
           return (
             <SwiperSlide key={m.id}>
               <motion.div
-                className={singleView ? `relative flex flex-col items-center gap-6 p-6 rounded-[28px] bg-gradient-to-br from-[#fff1cc] via-[#ffd86a] to-[#fff2b8] ${isActive ? 'ring-12 ring-yellow-400/60 shadow-[0_40px_120px_rgba(255,204,0,0.28)]' : 'shadow-md'}` : "grid md:grid-cols-2 gap-4 md:gap-6 items-center"}
+                className={singleView ? `relative flex flex-col items-center gap-6 p-6 rounded-[28px] bg-gradient-to-br from-[#8B4513] via-[#A0522D] to-[#CD853F] ${isActive ? 'ring-12 ring-yellow-400/60 shadow-[0_40px_120px_rgba(255,204,0,0.28)]' : 'shadow-md'}` : "grid md:grid-cols-2 gap-4 md:gap-6 items-center"}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
@@ -339,7 +339,7 @@ function WildWestCarousel({ modelsList = allModels, onActiveChange, singleView =
                     <motion.img
                       src={m.img}
                       alt={m.name}
-                      className={singleView ? `w-full h-[520px] lg:h-[600px] object-cover rounded-lg sepia-img transition-all duration-600 ${isActive ? 'scale-102 shadow-2xl' : ''}` : `w-full h-72 sm:h-80 lg:h-96 object-cover rounded-lg sepia-img transition-all duration-500 ${isActive ? 'scale-105 shadow-2xl' : ''}`}
+                      className={singleView ? `w-full h-48 md:h-[520px] lg:h-[600px] object-contain rounded-lg sepia-img transition-all duration-600 ${isActive ? 'scale-102 shadow-2xl' : ''}` : `w-full h-72 sm:h-80 lg:h-96 object-cover rounded-lg sepia-img transition-all duration-500 ${isActive ? 'scale-105 shadow-2xl' : ''}`}
                       animate={{
                         scale: isActive ? (singleView ? 1.02 : 1.05) : 1,
                         boxShadow: isActive
