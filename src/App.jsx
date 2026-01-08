@@ -72,8 +72,31 @@ const categories = [
 const allModels = categories.flatMap((c) => c.models);
 
 function GearNavbar({ onOpen, onLinkClick, refs }) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down and past 100px
+        setIsVisible(false);
+      } else {
+        // Scrolling up or at top
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
   return (
-    <header className="fixed top-4 left-1/2 -translate-x-1/2 w-11/12 max-w-6xl z-50">
+    <header className={`fixed top-4 left-1/2 -translate-x-1/2 w-11/12 max-w-6xl z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -1422,9 +1445,17 @@ function VintageWorkshop() {
     { id: 'red', name: 'Cherry Red', color: "#DC143C" },
     { id: 'green', name: 'Forest Green', color: "#228B22" },
     { id: 'blue', name: 'Royal Blue', color: "#4169E1" },
+    { id: 'purple', name: 'Purple', color: "#6b2f5dff" },
     { id: 'silver', name: 'Chrome Silver', color: "#C0C0C0" },
     { id: 'orange', name: 'Burnt Orange', color: "#FF4500" },
-    { id: 'purple', name: 'Deep Purple', color: "#663399" }
+    { id: 'violet', name: 'Violet', color: "#543672ff" },
+    { id: 'gold', name: 'Golden Glow', color: "#FFD700" },
+    { id: 'turquoise', name: 'Vintage Turquoise', color: "#40E0D0" },
+    { id: 'brown', name: 'Rich Brown', color: "#800020" },
+    { id: 'navy', name: 'Deep Navy', color: "#000080" },
+    { id: 'copper', name: 'Antique Copper', color: "#C87533" },
+    { id: 'teal', name: 'Classic Teal', color: "#008080" },
+    { id: 'sage', name: 'Sage Green', color: "#9CAF88" }
   ];
 
   const dragX = useMotionValue(typeof window !== 'undefined' && window.innerWidth < 768 ? 50 : 154);
@@ -1531,13 +1562,22 @@ function VintageWorkshop() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4">
         <motion.h2
-          className="text-4xl font-vintage text-center mb-12 text-white"
+          className="text-4xl font-vintage text-center mb-6 text-white"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           Vintage Workshop – Craft Your Legacy
         </motion.h2>
+
+        <motion.p
+          className="text-xl font-mono text-center mb-12 text-brass"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Choose your bike. Pick a color. Paint it yourself...
+        </motion.p>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Bike Selection Grid */}
